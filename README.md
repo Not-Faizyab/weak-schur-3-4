@@ -6,14 +6,19 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 
 ## Status
 - **Proved: L >= 368**, so WS_3(4) >= 369. Four explicit colourings: `w_368_*.txt`. Check with `python3 check.py w_368_*.txt`.
-- **Conjectured: L = 368.** Needs an exhaustive proof that N = 369 is impossible. That search is `v5/run5c.cpp`, its log is
-  `p369/log`, and it is only a proof once `python3 progress.py p369/log` prints PROVED. Until then this is NOT solved.
-- Planned after that: a second full run at N = 368 with other settings, which must find the known colourings; none may extend to 369.
+- **Computed: L <= 368**, so WS_3(4) = 369. The exhaustive search at N = 369 finished on 2026-12-22 at about 07:19 UTC: all 21,554
+  top-level pieces closed, 0 solutions, 7,939,492,085 nodes, 72,805 CPU-seconds. `python3 progress.py p369/log` prints PROVED.
+  sha256 of the uncompressed log: `e786d6cf81bf42f34680b67b3afeabf4399859da03601fbe53f1b34232121ee0`.
+- This is a computer proof that relies on the search program. The log records which pieces were closed, not a certificate that can be checked
+  without trusting the engine. It was written by successive versions (run5, run5c, run5d).
+- Still to do: a full run at N = 368 with other settings (must find the known colourings; none may extend to 369), a fresh N = 369 run
+  with the final version only, and a check by a separately written program.
 - Not checked: whether the lower bound 368 is new. The 2018 and 2023 papers with general bounds could not be opened from here.
 
 ## Files
 - `v5/eng5.h`   engine: each colour keeps its set, pair sums and differences, so an assignment is a few 512-bit shifts. Needs AVX-512 (VBMI2, VPOPCNTDQ).
-- `v5/run5c.cpp` exhaustive search in use now: tries each piece with two branching orders under time limits, then splits it. Stopping loses no finished work.
+- `v5/run5d.cpp` final exhaustive search: tries each piece with four strategies under time limits, then splits it. Stopping loses no finished work.
+- `v5/run5c.cpp`, `v5/eng5_run2.h` the version before it (two strategies).
 - `v5/run5.cpp`, `v5/eng5_run1.h` the driver and engine that wrote `p369/log` up to about 05:00 UTC on 2026-12-22; `v5/run5b.cpp` same driver with switchable settings.
 - `v5/test5.cpp` propagation against brute force. `v5/walk.cpp` steers the search along known colourings and checks every number after every step.
 - `v5/bench.cpp`, `v5/bench2.cpp`, `v5/tune.py`, `v5/opensub.py`, `heavy.py` benchmarks, settings search and log analysis.
@@ -22,9 +27,9 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 - `eng.h`, `run.cpp`, `r369/` first engine and its partial log (124 of 17,905 units). Superseded: it would have taken a week or more.
 
 ## Run
-    cd v5 && g++ -O3 -march=native -mprefer-vector-width=512 -pthread -o run5c run5c.cpp && cd ../p369
+    cd v5 && g++ -O3 -march=native -mprefer-vector-width=512 -pthread -o run5d run5d.cpp && cd ../p369
     [ -f log ] || gunzip -k log.gz        # the repository keeps the log compressed
-    ../v5/run5c 369 4 4 6900 20 9 log     # N colours threads seconds unitlimit topdepth log ; run again to resume
+    ../v5/run5d 369 4 4 6900 20 9 log     # N colours threads seconds unitlimit topdepth log ; run again to resume
 
 ## Why trust the engine
 - Propagation compared with brute force on over 97,000 random partial colourings (N up to 499): no disagreement.

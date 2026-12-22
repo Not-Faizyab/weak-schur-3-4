@@ -66,6 +66,8 @@ Search with every step verified (run again to resume):
 - With 3 colours it verifies 1,550 solutions at N = 92, 395 at N = 93 and 0 at N = 94, also with forced splitting and stop/resume.
 - With 4 colours at N = 368 (`checker/control.py`): a known colouring is fixed except for 5, 12 or 20 numbers. In 495 tests the checked search and a
   plain backtracking count found exactly the same 98,384 colourings, always including the known one.
+- The SAT solver Kissat confirmed 64 random small pieces of the N = 369 run (`checker/satcheck.py`): 48 closed pieces have no colouring, and 16 split pieces
+  have none outside their sub-pieces.
 - 4,200 runs with damaged hints (3 colours, N = 93 and 94): always rejected, reported as unfinished, or still complete with all solutions found.
 
 ## Why trust the engine

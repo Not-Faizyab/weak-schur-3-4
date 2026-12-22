@@ -24,7 +24,7 @@ random.seed(20261222);d=[f for f in D if int(f[2])<=1500];t=[f for f in S if int
 def go(j):
     k,f=j;u=dec(f[1]);x=[f'{v(1,0)} 0\n']+[f'{v(i,c)} 0\n' for i,c in u]
     if k=='split':x+=[' '.join(f'-{v(i,c)}' for i,c in dec(ch)[len(u):])+' 0\n' for ch in f[6:]]
-    p=subprocess.Popen(['bash','-c',f'(printf "p cnf {N*4} {m+len(x)}\\n"; cat; cat {base}) | {K} -q -n --unsat --time=100'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+    p=subprocess.Popen(['bash','-c',f'(printf "p cnf {N*4} {m+len(x)}\\n"; cat; cat {base}) | {K} -q -n --unsat --time=1600'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
     o=p.communicate(''.join(x))[0];r='UNSAT' if 's UNSAT' in o else 'SAT' if 's SAT' in o else 'timeout';print(k,r,f[2],f[1],flush=True);return k,r
 with ThreadPoolExecutor(4) as ex:R=list(ex.map(go,jobs))
 import collections;print('TOTAL',collections.Counter(R))

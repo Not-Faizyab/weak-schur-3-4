@@ -285,6 +285,8 @@ evaluation of the definition, for $8{,}758{,}014$ pairs of a number and a colour
 last two agree with $\WS_3(3)=94$~\cite{ABRS}, and a plain backtracking program that uses only the definition also finds $395$ and $0$.
 \item \emph{Four colours.} In $495$ tests, a good colouring of $[1,368]$ was fixed except on $5$, $12$ or $20$ numbers, and the two programs had to
 find all ways to complete it. They found exactly the same $98{,}384$ colourings as a plain backtracking program.
+\item \emph{SAT solver.} For $N=369$ we chose $64$ units at random among those with at most $1500$ nodes: $48$ that were finished without open cases, and $16$ others.
+For each of them the SAT solver \href{https://github.com/arminbiere/kissat}{Kissat} confirmed that the unit contains no good colouring, or none outside the units that were left open.
 \item \emph{Damaged input.} In $4200$ tests with three colours, the sequence of steps was changed at random. The checker always reported an error or an
 incomplete search, or the search was still complete and all good colourings were found.
 \end{itemize}

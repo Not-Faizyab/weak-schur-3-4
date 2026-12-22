@@ -14,23 +14,19 @@
 \newcommand{\WS}{\mathrm{WS}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cG}{\mathcal{G}}
-% Open points of the draft are printed in red. To hide them, use the second definition; settle them first.
-\definecolor{DRAFT}{HTML}{B3261E}
-\newcommand{\draftnote}[1]{{\color{DRAFT}\small[#1]}}
-%\newcommand{\draftnote}[1]{}
 
 \title[The weak Schur number $\WS_3(4)$]{The four-colour weak Schur number\\ for sums of three distinct integers is 369}
 \author{Syed Faizyab Mujtaba}
-\date{Draft of 22 December 2026}
+\date{22 December 2026}
 \subjclass[2020]{05D10, 11B75}
 \keywords{weak Schur number, sum-free set, Ramsey theory on the integers, exhaustive search, checked computation}
 
 \begin{document}
 \begin{abstract}
 Let $\WS_k(n)$ be the least $N$ such that every colouring of $\{1,\dots,N\}$ with $n$ colours has a monochromatic solution of
-$x_1+\dots+x_k=x_{k+1}$ with $x_1,\dots,x_k$ pairwise distinct. We show that $\WS_3(4)=369$. The lower bound comes from a short explicit colouring
-that can be checked by hand; the same construction gives $2^{69}$ different colourings of $\{1,\dots,368\}$ without such a solution. The upper bound is
-an exhaustive computer search in which each of its $9.3\cdot10^9$ steps was re-derived by a separate, much simpler checking program.
+$x_1+\dots+x_k=x_{k+1}$ with $x_1,\dots,x_k$ pairwise distinct. We show that $\WS_3(4)=369$. The lower bound comes from an explicit colouring with $15$ intervals
+that can be checked by hand; a variant of it gives $2^{69}$ different colourings of $\{1,\dots,368\}$ without such a solution. The upper bound is proved by
+an exhaustive computer search. Each of its $9.3\cdot10^9$ steps was re-derived by a separate, much simpler checking program.
 \end{abstract}
 \maketitle
 
@@ -46,8 +42,8 @@ Equivalently, every colouring of $[1,N]$ with $n$ colours has a monochromatic so
 go back to Schur~\cite{Schur} for $k=2$. That $\WS_k(n)$ is finite was proved by Irving~\cite{Irving}, with an explicit upper bound.
 
 Few exact values are known. For $k=2$ they are known up to four colours, with $\WS_2(4)=67$~\cite{BHR}. For $k\ge3$, Ahmed, Boza, Revuelta and
-Sanz~\cite{ABRS} determined several values with two and three colours, among them $\WS_3(3)=94$ and $\WS_4(3)=259$, and the value $\WS_5(3)=593$, computed by A.~Ferudun in 2026, is
-recorded in sequence A365191 of~\cite{OEIS}. Modular versions of these numbers are studied in \cite{CRS,DSWH}. We have not found a published exact value for four colours and any $k\ge3$. In this note we settle the smallest such case.
+Sanz~\cite{ABRS} determined several values with two and three colours, among them $\WS_3(3)=94$ and $\WS_4(3)=259$, and sequence A365191 of~\cite{OEIS} records
+$\WS_5(3)=593$, computed by A.~Ferudun in 2026. Modular versions of these numbers are studied in \cite{CRS,DSWH}. We have not found a published exact value for four colours and any $k\ge3$. In this note we settle the smallest such case.
 
 \begin{theorem}\label{thm:main}
 $\WS_3(4)=369$. That is, $[1,368]$ can be partitioned into four sets, none of which contains four different numbers with $a+b+c=d$, and
@@ -68,10 +64,8 @@ For comparison, the general lower bound of Boza, Revuelta and Sanz~\cite[Lemma 3
 \WS_k(n+1)\ \ge\ k\,\WS_k(n)+\tfrac12(k-1)(k^2+5k-2)\qquad(k,n\ge2),
 \end{equation}
 gives $\WS_3(4)\ge 3\cdot94+2\cdot11=304$, and Irving's general upper bound, as quoted in~\cite{ABRS}, gives $\WS_3(4)\le4116$.
-\draftnote{Of \cite{DSWH} only the abstract was read. It announces results on the modular numbers only, but check the full text for a value or bound for this case,
-which is called $\WS(4,3)$ there.}
 
-The lower bound in Theorem~\ref{thm:main} is proved in Section~\ref{sec:lower} without a computer. The upper bound is a computer proof. Section~\ref{sec:upper}
+The lower bound in Theorem~\ref{thm:main} is proved in Section~\ref{sec:lower} without a computer. The upper bound is proved with a computer. Section~\ref{sec:upper}
 states exactly what was computed and proves that it implies the theorem. Section~\ref{sec:comp} describes the programs, the runs and the tests.
 
 \section{The lower bound}\label{sec:lower}
@@ -80,52 +74,75 @@ From now on we call a set \emph{good} if it does not contain four different numb
 Every subset of a good set is good.
 
 \begin{proposition}\label{prop:classes}
-The following four sets are good, and their union is $[1,368]$.
+The following four sets form a partition of $[1,368]$ into good sets. Hence $\WS_3(4)\ge369$.
 \begin{align*}
-A={}&[1,5]\cup[21,23]\cup[38,40]\cup[56,58]\cup[74,76]\cup[90,92]\cup[107,109]\cup[125,127]\cup{}\\
-&[143,145]\cup[160,162]\cup[177,179]\cup[194,196]\cup[211,213]\cup[228,230]\cup[247,249]\cup{}\\
-&[264,266]\cup[282,284]\cup[298,300]\cup[316,318]\cup[332,334]\cup[350,352]\cup[366,368],\\
-B={}&[6,20]\cup[77,89]\cup[146,158]\cup[215,227]\cup[285,297]\cup[353,365],\\
+A={}&[1,5]\cup[21,23]\cup[75,76]\cup[90,92]\cup[282,284]\cup[298,300]\cup[350,352]\cup[366,368],\\
+B={}&[6,20]\cup[77,89]\cup[285,297]\cup[353,365],\\
 C={}&[24,74]\cup[301,349],\\
 D={}&[93,281].
 \end{align*}
-Hence $\WS_3(4)\ge369$.
 \end{proposition}
 
 \begin{proof}
-For each set we list the numbers up to $368$ that are a sum of three different elements of the set.
-\begin{align*}
-A:\ &[6,12],[24,32],[41,50],[59,68],[77,86],[93,104],[110,121],[128,139],[146,157],[163,174],\\
-&[180,191],[197,209],[214,226],[231,244],[250,261],[267,279],[285,296],[301,313],\\
-&[319,330],[335,348],[353,365];\\
-B:\ &[21,57],[90,128],[159,197],[228,267],[298,336],[366,368];\\
-C:\ &[75,219],[350,368];\\
-D:\ &[282,368].
-\end{align*}
-These lists are easily verified by adding the intervals; for example, the three smallest elements of $D$ have sum $93+94+95=282$, which exceeds its largest
-element. In each case the listed sums do not meet the set. The intervals of $A$, $B$, $C$ and $D$ together cover $[1,368]$, so giving each number
-one of the sets that contain it yields a good colouring.
+The intervals are disjoint and cover $[1,368]$; see Figure~\ref{fig:strips}. For each set we list the numbers up to $368$ that are a sum of three different
+elements of the set, and see that none of them belongs to the set.
+
+For $D$ the smallest such sum is $93+94+95=282$. For $C$ the sums are $[75,219]$, from three elements of $[24,74]$, and $[350,368]$, from two
+elements of $[24,74]$ and one of $[301,349]$; all others are larger than $368$.
+
+For $B$, the sums of \emph{two} different elements that are at most $367$ are
+\[[13,39],\ [83,109],\ [155,177],\ [291,317],\ [359,367].\]
+Adding a third, different element gives the sums
+\[[21,57],\ [90,128],\ [161,197],\ [234,264],\ [298,336],\ [366,368].\]
+
+For $A$, the sums of two different elements that are at most $367$ are
+\begin{gather*}
+[3,9],\ [22,28],\ [43,45],\ [76,81],\ [91,99],\ [111,115],\ 151,\ [165,168],\\
+[181,183],\ [283,289],\ [299,307],\ [319,323],\ [351,360],\ 367.
+\end{gather*}
+The sums of three different elements of $[1,5]$ are $[6,12]$. The other sums of three different elements are
+\begin{gather*}
+[24,32],\ [44,50],\ 66,\ [78,85],\ [93,104],\ [112,121],\ [133,137],\ [152,156],\ [166,174],\\
+[182,191],\ [202,206],\ [241,243],\ [256,259],\ 273,\ [285,293],\ [301,312],\\
+[320,329],\ [341,345],\ [353,365].\qedhere
+\end{gather*}
 \end{proof}
 
-The sets overlap, and this leaves a lot of freedom.
+The partition is far from unique.
 
 \begin{proposition}\label{prop:many}
 $[1,368]$ has at least $2^{69}$ good colourings with four colours, even if colourings that differ by a permutation of the colours are identified.
 \end{proposition}
 
 \begin{proof}
-Exactly $69$ numbers lie in two of the sets $A,B,C,D$, and none lies in three: $A\cap C$ consists of $[38,40]$, $[56,58]$, $74$, $[316,318]$ and
-$[332,334]$, which are $13$ numbers; $A\cap D$ consists of the ten intervals from $[107,109]$ to $[264,266]$, which are $30$ numbers; and
-$B\cap D=[146,158]\cup[215,227]$ has $26$ numbers. Each of them can be given either colour independently of the others. The numbers $1$, $6$, $24$ and $93$
-lie in $A$, $B$, $C$ and $D$ only, so no two of these colourings differ by a permutation of the colours.
+Let $C$ and $D$ be as in Proposition~\ref{prop:classes}, and let $A'\supset A$ and $B'\supset B$ be the sets
+\begin{align*}
+A'={}&[1,5]\cup[21,23]\cup[38,40]\cup[56,58]\cup[74,76]\cup[90,92]\cup[107,109]\cup[125,127]\cup{}\\
+&[143,145]\cup[160,162]\cup[177,179]\cup[194,196]\cup[211,213]\cup[228,230]\cup[247,249]\cup{}\\
+&[264,266]\cup[282,284]\cup[298,300]\cup[316,318]\cup[332,334]\cup[350,352]\cup[366,368],\\
+B'={}&[6,20]\cup[77,89]\cup[146,158]\cup[215,227]\cup[285,297]\cup[353,365].
+\end{align*}
+These two sets are good as well. The sums of three different elements that are at most $368$ are
+\begin{align*}
+A':\ &[6,12],[24,32],[41,50],[59,68],[77,86],[93,104],[110,121],[128,139],[146,157],\\
+&[163,174],[180,191],[197,209],[214,226],[231,244],[250,261],[267,279],\\
+&[285,296],[301,313],[319,330],[335,348],[353,365];\\
+B':\ &[21,57],[90,128],[159,197],[228,267],[298,336],[366,368].
+\end{align*}
+This can still be verified by hand, but it is quicker to let a computer go through all triples.
+
+The union of $A'$, $B'$, $C$ and $D$ is $[1,368]$. Exactly $69$ numbers lie in two of these sets, and none lies in three: $A'\cap C$ consists of $[38,40]$, $[56,58]$, $74$, $[316,318]$ and
+$[332,334]$, which are $13$ numbers; $A'\cap D$ consists of the ten intervals from $[107,109]$ to $[264,266]$, which are $30$ numbers; and
+$B'\cap D=[146,158]\cup[215,227]$ has $26$ numbers. Since subsets of good sets are good, each of the $69$ numbers can be given either of its two colours, independently of the others. The numbers $1$, $6$, $24$ and $93$
+lie in $A'$, $B'$, $C$ and $D$ only, so no two of these colourings differ by a permutation of the colours.
 \end{proof}
 
-A choice with only a few intervals is shown in Figure~\ref{fig:strips}, next to optimal colourings for two and three colours. For $n=2$ the colouring
-$[1,5]\cup[21,23]$, $[6,20]$ of $[1,23]$ is the only good one up to exchanging the colours, and for $n=3$ there are $395$ good
-colourings of $[1,93]$ up to permuting the colours; both counts come from the programs in Section~\ref{sec:comp}.
+Figure~\ref{fig:strips} shows the partition of Proposition~\ref{prop:classes} next to optimal colourings for two and three colours. For $n=2$ the colouring shown
+is the only good one of $[1,23]$ up to exchanging the colours, and for $n=3$ there are $395$ good
+colourings of $[1,93]$ up to permuting the colours; we found both counts by computer.
 
 The colouring shown for $n=3$ is the one constructed in \cite[Lemma 2.2]{BRS}. The proof of~\eqref{eq:brs} extends it to $[1,303]$ by giving the fourth colour to
-$[94,284]$ and using two of the three old colours to the right of this interval. The colouring for $n=4$ in Figure~\ref{fig:strips} is similar, but it uses all three old colours to the
+$[94,284]$ and using two of the three old colours to the right of this interval. The colouring for $n=4$ is similar, but it uses all three old colours to the
 right of the interval $D$, and in this way reaches $368$.
 
 \begin{figure}[ht]
@@ -154,7 +171,8 @@ has no good colouring. The search assigns colours one number at a time and recor
 
 \subsection*{States}
 A \emph{state} $\sigma$ consists of disjoint good sets $S_1,\dots,S_4\subseteq[1,N]$, the set $F$ of the remaining \emph{free} numbers,
-and sets $A_1,\dots,A_4\subseteq F$ of numbers that may still receive the respective colour. Colour $i$ is \emph{used} if $S_i\ne\emptyset$. We always require
+and sets $A_1,\dots,A_4\subseteq F$ of numbers that may still receive the respective colour. Colour $i$ is \emph{used} if $S_i\ne\emptyset$. We always require that
+$S_i\cup\{y\}$ is good for every $y\in A_i$, and that
 \begin{equation}\label{eq:sym}
 A_i=A_j\quad\text{whenever the colours $i$ and $j$ are both unused.}
 \end{equation}
@@ -173,14 +191,15 @@ entries are different because $x\ne y$ and neither lies in $S$.
 
 For a state $\sigma$ and $x\in A_i$, let $\sigma[x\to i]$ be the result of the following procedure. Move $x$ from $F$ to $S_i$, and delete from $A_i$ all $y$
 excluded by Lemma~\ref{lem:put}. Then, as long as some free $y$ lies in exactly one set $A_j$, treat $y$ and $j$ in the same way. If at some point a free
-number lies in none of the sets, stop with a \emph{contradiction}.
+number lies in none of the sets, stop with a \emph{contradiction}. The order in which the numbers $y$ are treated does not matter for what follows.
 
 \begin{lemma}\label{lem:prop}
 The colourings $\chi\in\cE(\sigma)$ with $\chi(x)=i$ are exactly those in $\cE(\sigma[x\to i])$, and there are none if the procedure ends with a contradiction.
-Property~\eqref{eq:sym} is preserved.
+If it does not end with a contradiction, then $\sigma[x\to i]$ is again a state; in particular \eqref{eq:sym} still holds.
 \end{lemma}
 \begin{proof}
-The first part follows from Lemma~\ref{lem:put}, since a free number that lies in only one set $A_j$ must get colour $j$. Placing a number in $S_i$ changes
+By Lemma~\ref{lem:put}, the numbers deleted from $A_i$ are exactly those that can no longer get colour $i$. A free number that lies in only one set $A_j$ must get colour $j$, and
+one that lies in none cannot be coloured. This proves the first statement, and also that $S_i\cup\{y\}$ remains good for all $y\in A_i$. Placing a number in $S_i$ changes
 $A_i$ and otherwise only removes the number itself from all sets, and $i$ is used afterwards, so \eqref{eq:sym} still holds.
 \end{proof}
 
@@ -188,29 +207,30 @@ $A_i$ and otherwise only removes the number itself from all sets, and $i$ is use
 The search uses three kinds of steps in a state $\sigma$ without contradiction. The least unused colour, if there is one, is denoted by $f$.
 \begin{itemize}
 \item \emph{Exclude} $(x,i)$, for $x\in A_i$: allowed only if $\sigma[x\to i]$ ends with a contradiction. Delete $x$ from $A_i$ and, if $i$ is unused, from $A_j$ for
-every unused $j$. Then colour the numbers that lie in only one set $A_j$, as above.
+every unused $j$. Then colour the numbers that lie in only one set $A_j$, as above; this may again end with a contradiction.
+Several colours may be excluded for the same $x$ at once.
 \item \emph{Branch} on $x\in F$: continue separately with $\sigma[x\to i]$ for each used colour $i$ with $x\in A_i$, and with $\sigma[x\to f]$ if $x\in A_f$.
 \item \emph{Leave open}: stop here and record the \emph{unit} of this state, which is the list $u=(x_1{:}c_1,\dots,x_m{:}c_m)$ of all choices made by branching.
 \end{itemize}
 For a unit $u$, let $\cG(u)$ be the set of good colourings $\chi$ of $[1,N]$ with $\chi(1)=1$ and $\chi(x_j)=c_j$ for all $j$. The empty list is the unit
 \emph{root}. To \emph{process} a unit means to start from the state in which $1$ has colour $1$, to make the assignments of the unit one after
-another, and to apply steps until every case has ended with a contradiction, with a good colouring of $[1,N]$, or has been left open. If an assignment of the unit is
-impossible when its turn comes, then $\cG(u)=\emptyset$ and nothing remains to be done.
+another, and to apply steps until every case has ended with a contradiction, with a good colouring of $[1,N]$, or has been left open. If $x_j$ already has the colour $c_j$ when its turn comes, nothing
+has to be done for it; if $c_j$ is not possible for $x_j$, or if a contradiction arises, then $\cG(u)=\emptyset$ and the unit is finished.
 
 \begin{lemma}\label{lem:unit}
 Suppose that a unit $u$ has been processed, that no good colouring was found, and that the units left open are $u_1,\dots,u_r$. If $\cG(u)\ne\emptyset$, then
 $\cG(u_j)\ne\emptyset$ for some $j$.
 \end{lemma}
 \begin{proof}
-By Lemma~\ref{lem:prop}, the starting state $\sigma$ has $\cE(\sigma)=\cG(u)$. We follow a colouring $\chi\in\cE(\sigma)$ through the steps, sometimes replacing it by
+By Lemma~\ref{lem:prop}, the state $\sigma$ after the assignments of the unit has $\cE(\sigma)=\cG(u)$. We follow a colouring $\chi\in\cE(\sigma)$ through the steps, sometimes replacing it by
 a colouring in which two unused colours are exchanged. By~\eqref{eq:sym}, exchanging two unused colours maps $\cE(\sigma)$ to itself.
 
 An exclusion does not change $\cE(\sigma)$: no $\chi\in\cE(\sigma)$ has $\chi(x)=i$ by Lemma~\ref{lem:prop}, and if $i$ is unused, the exchange of
 $i$ and $j$ shows the same for every other unused $j$. For a branch on $x$, let $i=\chi(x)$. If $i$ is used, then $\chi\in\cE(\sigma[x\to i])$. If $i$ is unused, exchange $i$ and
 $f$; the new colouring lies in $\cE(\sigma[x\to f])$. Colours that occur in earlier choices are used, so the new colouring still agrees with all of them.
 
-Every branch colours a number and every exclusion shrinks a set $A_i$, so the procedure ends. It does not end with a contradiction, because $\cE$ of the current state contains the current
-colouring. It does not end with a complete colouring either, since none was found. So it ends in a case left open, and the current colouring lies in the corresponding $\cG(u_j)$.
+The case that we follow does not end with a contradiction, because $\cE$ of the current state contains the current
+colouring. It does not end with a complete colouring either, since none was found. So it is left open, and the current colouring lies in the corresponding $\cG(u_j)$.
 \end{proof}
 
 \begin{proposition}\label{prop:tree}
@@ -218,29 +238,29 @@ Suppose there is a finite list of processed units, in none of which a good colou
 Suppose also that no unit is left open twice and root is never left open. Then $[1,N]$ has no good colouring.
 \end{proposition}
 \begin{proof}
-Otherwise $\cG(\mathrm{root})\ne\emptyset$ after renaming the colours. By Lemma~\ref{lem:unit} there is an infinite sequence of units in the list, starting with root, in
-which each unit was left open by the one before. As the list is finite, some unit occurs twice in the sequence. The first repeated unit is not root, so it was left open by two
-different units, or twice by the same one, contrary to the assumption.
+Otherwise, renaming the colours of a good colouring so that $1$ has colour $1$ shows that $\cG(\mathrm{root})\ne\emptyset$. By Lemma~\ref{lem:unit} there is an infinite sequence $v_0,v_1,\dots$ of units in the list with
+$v_0=\mathrm{root}$ such that $v_{t+1}$ was left open by $v_t$ for all $t$. As the list is finite, there is a smallest $q$ such that $v_q=v_p$ for some $p<q$. Root is never left open, so $p\ge1$. Then $v_{p-1}$ and
+$v_{q-1}$ are different by the choice of $q$, and both left open the same unit, contrary to the assumption.
 \end{proof}
 
 \section{The computation}\label{sec:comp}
 
 \subsection*{Search and checker}
-The computation consists of two programs that run at the same time and share no code.
+The computation uses two programs that run at the same time and share no code.
 
 The \emph{search program} decides which steps to take. For many candidate numbers $x$ it tries all possible colours, performs the exclusions it finds, and
 branches on the candidate for which the remaining problem shrinks most. It works on one unit at a time, tries up to four variants of this rule under a
-time limit, and splits the unit into smaller ones if all of them fail. It is written for speed, with all sets stored as 512-bit vectors. Nothing in the proof depends on it.
+time limit, and splits the unit into smaller ones if all of them fail. It is written for speed, with all sets stored as 512-bit vectors. The proof does not depend on its correctness.
 
 The \emph{checker} receives only the names of the units and the sequence of steps. It keeps its own states, carries out every step itself as described in
 Section~\ref{sec:upper}, and stops with an error if an exclusion does not lead to a contradiction, if property~\eqref{eq:sym} fails when it is needed,
 or if the steps do not fit the case at hand. For each unit it accepts, it writes one line with the units left open to a log. A final pass over the log
-verifies the assumptions of Proposition~\ref{prop:tree}. The checker is a single file of about 400 lines of standard C++ without processor-specific instructions.
+verifies the assumptions of Proposition~\ref{prop:tree}. The checker is a single file of about 400 lines of C++ without processor-specific instructions.
 
 \subsection*{Result}
 For $N=369$ and four colours, the checker accepted every unit, no good colouring was found, and the final pass confirmed the assumptions of
 Proposition~\ref{prop:tree}. With Proposition~\ref{prop:classes} this proves Theorem~\ref{thm:main}. Table~\ref{tab:runs} gives the figures. The checked run took
-4 hours and 9 minutes on four cores of an Intel Xeon processor at 2.1\,GHz. An earlier run of the search program alone, with other settings and
+4 hours and 9 minutes on four cores of an Intel Xeon processor at 2.1\,GHz. An earlier run without the checker, made with previous versions of the search program, other settings and
 another division into units, had also found no good colouring.
 
 \begin{table}[ht]
@@ -262,39 +282,39 @@ The proof rests on the correctness of the checker, so we tested it in several wa
 \item \emph{Against the definition.} In $27{,}497$ random states with $N\le383$, the sets $A_i$ were compared with a brute-force
 evaluation of the definition, for $8{,}758{,}014$ pairs of a number and a colour. There was no difference.
 \item \emph{Three colours.} For $N=92$, $93$ and $94$ it accepts complete searches with $1550$, $395$ and $0$ good colourings up to permuting the colours. The
-last two agree with $\WS_3(3)=94$~\cite{ABRS}, and the $395$ colourings had been found before with a SAT solver.
-\item \emph{Four colours.} In $375$ tests, a good colouring of $[1,368]$ was fixed except on $5$ to $20$ numbers, and the two programs had to
-find all ways to complete it. They found exactly the same $48{,}139$ colourings as a plain backtracking program.
-\item \emph{Damaged input.} In $4000$ tests with three colours, the sequence of steps was changed at random. The checker always reported an error or an
+last two agree with $\WS_3(3)=94$~\cite{ABRS}, and a plain backtracking program that uses only the definition also finds $395$ and $0$.
+\item \emph{Four colours.} In $495$ tests, a good colouring of $[1,368]$ was fixed except on $5$, $12$ or $20$ numbers, and the two programs had to
+find all ways to complete it. They found exactly the same $98{,}384$ colourings as a plain backtracking program.
+\item \emph{Damaged input.} In $4200$ tests with three colours, the sequence of steps was changed at random. The checker always reported an error or an
 incomplete search, or the search was still complete and all good colourings were found.
 \end{itemize}
 
 \subsection*{Limits}
 The steps were checked while they were produced and were not stored, since they would take about $19$ gigabytes. The log contains the
-accepted units, but to repeat the check one has to repeat the search. The two programs share no code, but they were not developed independently of each other, and at the time of writing nobody else has repeated the computation. We would welcome an independent verification, for example with a
-formally verified checker, as was done for the Schur number $S(5)=160$ by Heule~\cite{Heule}.
+accepted units, but to repeat the check one has to repeat the search. The two programs share no code, but they were not developed independently of each other. At the time of writing, nobody else has repeated the computation. We would welcome an independent verification, for example with a
+formally verified checker, as Heule~\cite{Heule} did in proving that $160$ is the largest $N$ for which $[1,N]$ can be partitioned into five sets without
+a solution of $a+b=c$.
 
 \section{Remarks}
 
 \begin{remark}
-With $\WS_3(4)=369$, the recursion~\eqref{eq:brs} gives $\WS_3(5)\ge3\cdot369+22=1129$, where the previous value $304$ gives $934$.
+With $\WS_3(4)=369$, the recursion~\eqref{eq:brs} gives $\WS_3(5)\ge3\cdot369+22=1129$, where the previous bound $304$ gives $934$.
 For four colours the recursion yields $304$, far below the true value $369$, so the bound for five colours can probably be improved a good deal by using more of the old colours, as in Figure~\ref{fig:strips}.
 \end{remark}
 
 \begin{remark}
 The maximal length $368$ is attained by very regular colourings (Figure~\ref{fig:strips}), but Proposition~\ref{prop:many} shows that extremal colourings are far from unique. This
-is in contrast to two colours, where there is only one.
+is in contrast to two colours, where the extremal colouring is unique up to exchanging the colours.
 \end{remark}
 
 \begin{question}
-Is there a proof of $\WS_3(4)\le369$ without a computer? Do the values $6,24,94,369$ continue with colourings of the form shown in Figure~\ref{fig:strips}, and is
-such a colouring optimal for every number of colours?
+Is there a proof of $\WS_3(4)\le369$ without a computer? Is there an optimal colouring for every
+number of colours that consists of few intervals, like those in Figure~\ref{fig:strips}?
 \end{question}
 
 \subsection*{Data availability}
 The programs, the colourings, the complete logs and instructions for repeating the computation are available
-at\\ \url{https://github.com/Not-Faizyab/weak-schur-3-4}.
-\draftnote{The repository is private. Make it public, or give the readers access, before sending this.}
+under the MIT licence at\\ \url{https://github.com/Not-Faizyab/weak-schur-3-4}.
 
 \subsection*{Use of AI}
 Claude (Anthropic) substantially helped with this work.
@@ -305,13 +325,16 @@ Ramanujan J. \textbf{62} (2023), 347--363. \href{https://doi.org/10.1007/s11139-
 \bibitem{BHR} P. F. Blanchard, F. Harary and R. Reis, \emph{Partitions into sum-free sets}, Integers \textbf{6} (2006), \#A7.
 \bibitem{BRS} L. Boza, M. P. Revuelta and M. I. Sanz, \emph{A general lower bound on the weak Schur number}, Electron. Notes Discrete Math. \textbf{68} (2018),
 137--142. \href{https://doi.org/10.1016/j.endm.2018.06.024}{doi:10.1016/j.endm.2018.06.024}
-\bibitem{CRS} J. Chappelon, M. P. Revuelta Marchena and M. I. Sanz Dom\'inguez, \emph{Modular Schur numbers}, preprint (2013).
-\href{https://arxiv.org/abs/1306.5635}{arXiv:1306.5635}
+\bibitem{CRS} J. Chappelon, M. P. Revuelta Marchena and M. I. Sanz Dom\'inguez, \emph{Modular Schur numbers}, Electron. J. Combin. \textbf{20}(2) (2013),
+\#P61. \href{https://doi.org/10.37236/2374}{doi:10.37236/2374}
 \bibitem{DSWH} J. D'Orville, K. A. Sim, K. B. Wong and C. K. Ho, \emph{Modular generalisations of weak Schur numbers}, Ramanujan J. \textbf{67} (2025), Art.~84.
 \href{https://doi.org/10.1007/s11139-025-01123-5}{doi:10.1007/s11139-025-01123-5}
-\bibitem{Heule} M. J. H. Heule, \emph{Schur number five}, Proc. AAAI Conf. Artif. Intell. \textbf{32} (2018). \href{https://arxiv.org/abs/1711.08076}{arXiv:1711.08076}
+\bibitem{Heule} M. J. H. Heule, \emph{Schur number five}, Proc. AAAI Conf. Artif. Intell. \textbf{32} (2018).
+\href{https://doi.org/10.1609/aaai.v32i1.12209}{doi:10.1609/aaai.v32i1.12209}
 \bibitem{Irving} R. W. Irving, \emph{An extension of Schur's theorem on sum-free partitions}, Acta Arith. \textbf{25} (1973), 55--64.
-\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A365191, \url{https://oeis.org}.
+\href{https://doi.org/10.4064/aa-25-1-55-64}{doi:10.4064/aa-25-1-55-64}
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A365191,
+\url{https://oeis.org/A365191}.
 \bibitem{Schur} I. Schur, \emph{\"Uber die Kongruenz $x^m+y^m\equiv z^m \pmod p$}, Jahresber. Deutsch. Math.-Verein. \textbf{25} (1916), 114--117.
 \end{thebibliography}
 \end{document}

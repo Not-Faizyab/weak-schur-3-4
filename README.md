@@ -4,8 +4,7 @@ Colour 1..N with 4 colours so that no colour contains four different numbers wit
 L = the largest such N. In the literature's convention WS_3(4) = L + 1.
 Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revuelta, Sanz 2023).
 
-**Paper (draft): [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`. Open points are printed in red: the full text of one 2025 paper
-and access to this repository.
+**Paper: [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`.
 
 Claude (Anthropic) substantially helped with this work.
 
@@ -30,8 +29,7 @@ Claude (Anthropic) substantially helped with this work.
 - Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 with WS_3(3) = 94. Read in full.
 - Upper bound 4,116: Irving (1973), as quoted by Ahmed, Boza, Revuelta, Sanz (2023). The 1973 paper itself was not read.
 - No published value for 4 colours and 3 summands was found: not in the 2018 and 2023 papers, and OEIS has no sequence with 6, 24, 94, 369.
-- Of D'Orville, Sim, Wong, Ho, "Modular generalisations of weak Schur numbers" (2025) only the abstract was read. It announces results on the modular numbers
-  only. Still to check in the full text: a value or bound for WS(4,3), which would be 368 in their convention.
+- D'Orville, Sim, Wong, Ho, "Modular generalisations of weak Schur numbers" (2025), study the modular versions of these numbers.
 
 ## Files
 - `v5/eng5.h`   engine: each colour keeps its set, pair sums and differences, so an assignment is a few 512-bit shifts. Needs AVX-512 (VBMI2, VPOPCNTDQ).
@@ -40,7 +38,7 @@ Claude (Anthropic) substantially helped with this work.
 - `v5/run5.cpp`, `v5/eng5_run1.h` the driver and engine that wrote `p369/log` up to about 05:00 UTC on 2026-12-22; `v5/run5b.cpp` same driver with switchable settings.
 - `v5/test5.cpp` propagation against brute force. `v5/walk.cpp` steers the search along known colourings and checks every number after every step.
 - `v5/bench.cpp`, `v5/bench2.cpp`, `v5/tune.py`, `v5/opensub.py`, `heavy.py` benchmarks, settings search and log analysis.
-- `checker/checker.cpp` independent checker: standard C++17, shares no code with the search, trusts none of its hints. The rules are explained at the top.
+- `checker/checker.cpp` independent checker: C++17 (GCC), no processor-specific instructions, shares no code with the search, trusts none of its hints. The rules are explained at the top.
 - `checker/prove.cpp`, `checker/eng5h.h` the v5 search, sending each step (rule out a value, branch, leave open) to the checker.
 - `checker/fuzz.py` damages the hints in random ways and tests that the checker is never fooled. `run_checked.sh` runs search and checker together.
 - `checker/control.py` tests the checked 4-colour search against plain backtracking near the known colourings.
@@ -66,13 +64,16 @@ Search with every step verified (run again to resume):
 - The search only sends hints. The checker applies each step itself and stops with REJECTED if a claimed contradiction does not appear.
 - Its propagation agrees with the definition on 8.7 million values in 27,497 random states (`checker selftest 2 20000`).
 - With 3 colours it verifies 1,550 solutions at N = 92, 395 at N = 93 and 0 at N = 94, also with forced splitting and stop/resume.
-- With 4 colours at N = 368 (`checker/control.py`): a known colouring is fixed except for 5 to 20 numbers. In 375 tests the checked search and a
-  plain backtracking count found exactly the same 48,139 colourings, always including the known one.
-- 4,000 runs with damaged hints (3 colours, N = 93 and 94): always rejected, reported as unfinished, or still complete with all solutions found.
+- With 4 colours at N = 368 (`checker/control.py`): a known colouring is fixed except for 5, 12 or 20 numbers. In 495 tests the checked search and a
+  plain backtracking count found exactly the same 98,384 colourings, always including the known one.
+- 4,200 runs with damaged hints (3 colours, N = 93 and 94): always rejected, reported as unfinished, or still complete with all solutions found.
 
 ## Why trust the engine
 - Propagation compared with brute force on over 97,000 random partial colourings (N up to 499): no disagreement.
 - With the first engine's settings it searched the same trees: node counts on five logged units agree within 0.02% (score ties), all with 0 solutions.
 - The four 368-colourings are never discarded when the search is steered along them: 156,460 walks, 20 million steps, random settings, checked after every step.
 - With 3 colours: 1,550 solutions at N = 92, 395 at N = 93, 0 at N = 94, also with forced splitting and with stop/resume.
-  The 395 were earlier found to be the same set as a separate SAT-based enumeration.
+  A plain backtracking program (`checker/plain3.cpp`) also finds 395 and 0 for N = 93 and 94.
+
+## Licence
+MIT, see [LICENSE](LICENSE).

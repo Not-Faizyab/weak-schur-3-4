@@ -20,3 +20,8 @@ checker/checker
 checker/prove
 c369/log
 c369/err*
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

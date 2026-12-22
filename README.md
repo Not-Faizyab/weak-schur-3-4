@@ -4,8 +4,12 @@ Colour 1..N with 4 colours so that no colour contains four different numbers wit
 L = the largest such N. In the literature's convention WS_3(4) = L + 1.
 Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revuelta, Sanz 2023).
 
+**Paper (draft): [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`. Open points are printed in red: author name, two citations that were only seen
+in excerpts, access to this repository, and the note on the use of AI.
+
 ## Status
-- **Proved: L >= 368**, so WS_3(4) >= 369. Four explicit colourings: `w_368_*.txt`. Check with `python3 check.py w_368_*.txt`.
+- **Proved: L >= 368**, so WS_3(4) >= 369. The paper gives a proof by hand with the colouring `w_368_intervals.txt`; four others are in the other
+  `w_368_*.txt` files. Check with `python3 check.py w_368_*.txt`. There are at least 2^69 such colourings (`python3 classes368.py`).
 - **Verified by computer: L <= 368**, so **WS_3(4) = 369**. On 2026-12-22 (09:14 to 13:23 UTC) a fresh exhaustive search at N = 369 ran with
   a separately written checker (`checker/checker.cpp`) re-deriving every step: 9,301,058,602 steps, 171,876 pieces, 1,331,295,230 nodes,
   0 colourings, nothing rejected. `checker/checker final 369 4 c369/log` prints `VERIFIED: complete, no good colouring exists`.
@@ -17,8 +21,8 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 - Search and checker share no code, but the same author (an AI model, working with the repository owner) wrote both. Nobody else has reviewed or rerun them.
 - The steps were checked as they were produced and not stored (about 19 GB). The log records the verified pieces; repeating the check means
   rerunning `run_checked.sh`, about 4 hours on 4 cores. The search needs AVX-512, the checker does not.
-- `p368/` is an abandoned run at N = 368. It was meant to list every colouring of 1..368, which is impossible: `count368.py` shows there are
-  at least 2^67. It stopped at 58% with none found; it had not finished the piece that holds the four known ones. `checker/control.py` replaces it.
+- `p368/` is an abandoned run at N = 368. It was meant to list every colouring of 1..368, which is impossible: there are
+  at least 2^69. It stopped at 58% with none found; it had not finished the piece that holds the four known ones. `checker/control.py` replaces it.
 
 ## Published bounds, as far as we know
 - Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 and Theorem 3.2.
@@ -38,7 +42,7 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 - `checker/prove.cpp`, `checker/eng5h.h` the v5 search, sending each step (rule out a value, branch, leave open) to the checker.
 - `checker/fuzz.py` damages the hints in random ways and tests that the checker is never fooled. `run_checked.sh` runs search and checker together.
 - `checker/control.py` tests the checked 4-colour search against plain backtracking near the known colourings.
-- `count368.py`, `flex.py` how many colourings of 1..368 there are near a known one.
+- `classes368.py`, `classes368.txt` four overlapping classes that give 2^69 colourings of 1..368, and the search that found them.
 - `trace.py`    follows known colourings through a log and shows whether their pieces have been searched.
 - `check.py`    brute-force checker of colourings that shares no code with the search.
 - `progress.py` checks that a log is a consistent tree and reports what is still open.

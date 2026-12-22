@@ -16,3 +16,7 @@
 /p369_backup_*.log
 __pycache__/
 /p368/log
+checker/checker
+checker/prove
+c369/log
+c369/err*

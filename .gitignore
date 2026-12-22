@@ -1,0 +1,15 @@
+# binaries and the raw growing log (committed compressed as p369/log.gz)
+/run
+/v5/run5
+/v5/run5b
+/v5/run5c
+/v5/bench
+/v5/bench2
+/v5/test5
+/v5/test5c
+/v5/t5d
+/v5/walk
+/v5/t/
+/p369/log
+/p369_backup_*.log
+__pycache__/

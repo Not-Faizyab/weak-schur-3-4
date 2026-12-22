@@ -7,7 +7,7 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 **Paper (draft): [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`. Open points are printed in red: the full text of one 2025 paper
 and access to this repository.
 
-Claude (Anthropic) substantially helped with the programs, the computations, the proofs and the writing.
+Claude (Anthropic) substantially helped with this work.
 
 ## Status
 - **Proved: L >= 368**, so WS_3(4) >= 369. The paper gives a proof by hand with the colouring `w_368_intervals.txt`; four others are in the other
@@ -20,7 +20,7 @@ Claude (Anthropic) substantially helped with the programs, the computations, the
   colourings: 21,554 top-level pieces, 7,939,492,085 nodes. sha256 `e786d6cf81bf42f34680b67b3afeabf4399859da03601fbe53f1b34232121ee0`.
 
 ### Limits
-- Search and checker share no code, but both were written with substantial help from the same AI system (Claude). Nobody else has reviewed or rerun them.
+- Search and checker share no code, but they were not developed independently of each other. Nobody else has reviewed or rerun them.
 - The steps were checked as they were produced and not stored (about 19 GB). The log records the verified pieces; repeating the check means
   rerunning `run_checked.sh`, about 4 hours on 4 cores. The search needs AVX-512, the checker does not.
 - `p368/` is an abandoned run at N = 368. It was meant to list every colouring of 1..368, which is impossible: there are

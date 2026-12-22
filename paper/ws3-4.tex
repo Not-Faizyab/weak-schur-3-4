@@ -46,8 +46,8 @@ Equivalently, every colouring of $[1,N]$ with $n$ colours has a monochromatic so
 go back to Schur~\cite{Schur} for $k=2$. That $\WS_k(n)$ is finite was proved by Irving~\cite{Irving}, with an explicit upper bound.
 
 Few exact values are known. For $k=2$ they are known up to four colours, with $\WS_2(4)=67$~\cite{BHR}. For $k\ge3$, Ahmed, Boza, Revuelta and
-Sanz~\cite{ABRS} determined several values with two and three colours, among them $\WS_3(3)=94$ and $\WS_4(3)=259$; see also the sequences A365190 and
-A365191 in~\cite{OEIS}. We have not found a published exact value for four colours and any $k\ge3$. In this note we settle the smallest such case.
+Sanz~\cite{ABRS} determined several values with two and three colours, among them $\WS_3(3)=94$ and $\WS_4(3)=259$, and the value $\WS_5(3)=593$, computed by A.~Ferudun in 2026, is
+recorded in sequence A365191 of~\cite{OEIS}. Modular versions of these numbers are studied in \cite{CRS,DSWH}. We have not found a published exact value for four colours and any $k\ge3$. In this note we settle the smallest such case.
 
 \begin{theorem}\label{thm:main}
 $\WS_3(4)=369$. That is, $[1,368]$ can be partitioned into four sets, none of which contains four different numbers with $a+b+c=d$, and
@@ -59,17 +59,17 @@ $[1,369]$ cannot.
 \begin{tabular}{@{}lcccc@{}}\toprule
 $n$ & 1 & 2 & 3 & 4\\ \midrule
 $\WS_3(n)$ & 6 & 24 & 94 & \textbf{369}\\
-source & trivial & \cite{ABRS,OEIS} & \cite{ABRS} & Theorem~\ref{thm:main}\\ \bottomrule
+source & trivial & \cite{BRS} & \cite{ABRS} & Theorem~\ref{thm:main}\\ \bottomrule
 \end{tabular}
 \end{table}
 
-For comparison, the general lower bound of Boza, Revuelta and Sanz~\cite{BRS},
+For comparison, the general lower bound of Boza, Revuelta and Sanz~\cite[Lemma 3.1]{BRS},
 \begin{equation}\label{eq:brs}
-\WS_k(n+1)\ \ge\ k\,\WS_k(n)+\tfrac12(k-1)(k^2+5k-2),
+\WS_k(n+1)\ \ge\ k\,\WS_k(n)+\tfrac12(k-1)(k^2+5k-2)\qquad(k,n\ge2),
 \end{equation}
-gives $\WS_3(4)\ge 3\cdot94+2\cdot11=304$, and Irving's general upper bound gives a value of about $4116$.
-\draftnote{Both statements were taken from excerpts. Compare them with \cite[Lemma 3.1]{BRS} and \cite[Theorem 2]{Irving}, and check whether D'Orville,
-Sim, Wong and Ho \cite{DSWH} or a later paper has a bound or value for this case; there it would be called $\WS(4,3)$.}
+gives $\WS_3(4)\ge 3\cdot94+2\cdot11=304$, and Irving's general upper bound, as quoted in~\cite{ABRS}, gives $\WS_3(4)\le4116$.
+\draftnote{Of \cite{DSWH} only the abstract was read. It announces results on the modular numbers only, but check the full text for a value or bound for this case,
+which is called $\WS(4,3)$ there.}
 
 The lower bound in Theorem~\ref{thm:main} is proved in Section~\ref{sec:lower} without a computer. The upper bound is a computer proof. Section~\ref{sec:upper}
 states exactly what was computed and proves that it implies the theorem. Section~\ref{sec:comp} describes the programs, the runs and the tests.
@@ -122,8 +122,11 @@ lie in $A$, $B$, $C$ and $D$ only, so no two of these colourings differ by a per
 
 A choice with only a few intervals is shown in Figure~\ref{fig:strips}, next to optimal colourings for two and three colours. For $n=2$ the colouring
 $[1,5]\cup[21,23]$, $[6,20]$ of $[1,23]$ is the only good one up to exchanging the colours, and for $n=3$ there are $395$ good
-colourings of $[1,93]$ up to permuting the colours; both counts come from the programs in Section~\ref{sec:comp}. The three pictures begin alike. The third
-colour fills the longest interval that avoids its own sums from $24$ on, namely $[24,74]$, and the fourth does the same from $93$ on.
+colourings of $[1,93]$ up to permuting the colours; both counts come from the programs in Section~\ref{sec:comp}.
+
+The colouring shown for $n=3$ is the one constructed in \cite[Lemma 2.2]{BRS}. The proof of~\eqref{eq:brs} extends it to $[1,303]$ by giving the fourth colour to
+$[94,284]$ and using two of the three old colours to the right of this interval. The colouring for $n=4$ in Figure~\ref{fig:strips} is similar, but it uses all three old colours to the
+right of the interval $D$, and in this way reaches $368$.
 
 \begin{figure}[ht]
 \centering
@@ -276,7 +279,7 @@ formally verified checker, as was done for the Schur number $S(5)=160$ by Heule~
 
 \begin{remark}
 With $\WS_3(4)=369$, the recursion~\eqref{eq:brs} gives $\WS_3(5)\ge3\cdot369+22=1129$, where the previous value $304$ gives $934$.
-For four colours the recursion yields $304$, far below the true value $369$, so the bound for five colours can probably be improved a good deal by a direct construction.
+For four colours the recursion yields $304$, far below the true value $369$, so the bound for five colours can probably be improved a good deal by using more of the old colours, as in Figure~\ref{fig:strips}.
 \end{remark}
 
 \begin{remark}
@@ -304,11 +307,13 @@ Ramanujan J. \textbf{62} (2023), 347--363. \href{https://doi.org/10.1007/s11139-
 \bibitem{BHR} P. F. Blanchard, F. Harary and R. Reis, \emph{Partitions into sum-free sets}, Integers \textbf{6} (2006), \#A7.
 \bibitem{BRS} L. Boza, M. P. Revuelta and M. I. Sanz, \emph{A general lower bound on the weak Schur number}, Electron. Notes Discrete Math. \textbf{68} (2018),
 137--142. \href{https://doi.org/10.1016/j.endm.2018.06.024}{doi:10.1016/j.endm.2018.06.024}
+\bibitem{CRS} J. Chappelon, M. P. Revuelta Marchena and M. I. Sanz Dom\'inguez, \emph{Modular Schur numbers}, preprint (2013).
+\href{https://arxiv.org/abs/1306.5635}{arXiv:1306.5635}
 \bibitem{DSWH} J. D'Orville, K. A. Sim, K. B. Wong and C. K. Ho, \emph{Modular generalisations of weak Schur numbers}, Ramanujan J. \textbf{67} (2025), Art.~84.
 \href{https://doi.org/10.1007/s11139-025-01123-5}{doi:10.1007/s11139-025-01123-5}
 \bibitem{Heule} M. J. H. Heule, \emph{Schur number five}, Proc. AAAI Conf. Artif. Intell. \textbf{32} (2018). \href{https://arxiv.org/abs/1711.08076}{arXiv:1711.08076}
 \bibitem{Irving} R. W. Irving, \emph{An extension of Schur's theorem on sum-free partitions}, Acta Arith. \textbf{25} (1973), 55--64.
-\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A365190 and A365191, \url{https://oeis.org}.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A365191, \url{https://oeis.org}.
 \bibitem{Schur} I. Schur, \emph{\"Uber die Kongruenz $x^m+y^m\equiv z^m \pmod p$}, Jahresber. Deutsch. Math.-Verein. \textbf{25} (1916), 114--117.
 \end{thebibliography}
 \end{document}

@@ -4,8 +4,8 @@ Colour 1..N with 4 colours so that no colour contains four different numbers wit
 L = the largest such N. In the literature's convention WS_3(4) = L + 1.
 Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revuelta, Sanz 2023).
 
-**Paper (draft): [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`. Open points are printed in red: author name, two citations that were only seen
-in excerpts, access to this repository, and the note on the use of AI.
+**Paper (draft): [paper/ws3-4.pdf](paper/ws3-4.pdf)**, source `paper/ws3-4.tex`. Open points are printed in red: author name, the full text of one 2025 paper,
+access to this repository, and the note on the use of AI.
 
 ## Status
 - **Proved: L >= 368**, so WS_3(4) >= 369. The paper gives a proof by hand with the colouring `w_368_intervals.txt`; four others are in the other
@@ -25,11 +25,11 @@ in excerpts, access to this repository, and the note on the use of AI.
   at least 2^69. It stopped at 58% with none found; it had not finished the piece that holds the four known ones. `checker/control.py` replaces it.
 
 ## Published bounds, as far as we know
-- Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 and Theorem 3.2.
-- Upper bound about 4,116: Irving, "An extension of Schur's theorem on sum-free partitions" (1973), Theorem 2.
-- No published exact value was found. All of this comes from a literature search by another AI model that saw only excerpts of the papers; the
-  arithmetic was redone here, the papers were not read. Not yet read by anyone involved: D'Orville, Sim, Wong, Ho, "Modular generalisations of
-  weak Schur numbers" (2025), where the value would appear as WS(4,3) = 368.
+- Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 with WS_3(3) = 94. Read in full.
+- Upper bound 4,116: Irving (1973), as quoted by Ahmed, Boza, Revuelta, Sanz (2023). The 1973 paper itself was not read.
+- No published value for 4 colours and 3 summands was found: not in the 2018 and 2023 papers, and OEIS has no sequence with 6, 24, 94, 369.
+- Of D'Orville, Sim, Wong, Ho, "Modular generalisations of weak Schur numbers" (2025) only the abstract was read. It announces results on the modular numbers
+  only. Still to check in the full text: a value or bound for WS(4,3), which would be 368 in their convention.
 
 ## Files
 - `v5/eng5.h`   engine: each colour keeps its set, pair sums and differences, so an assignment is a few 512-bit shifts. Needs AVX-512 (VBMI2, VPOPCNTDQ).

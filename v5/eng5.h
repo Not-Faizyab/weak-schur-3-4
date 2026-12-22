@@ -39,7 +39,7 @@ static bool prop(St&s){while(1){V a=s.A[0],b=s.A[1],c=s.A[2],d=s.A[3],ab=O(a,b),
 struct Par{double a=.03;int dm=400,ix=7,cand=30;double pr=20;int cd=0;int w2=5,w3=11,w4=16;int sm=0;double bx=0;double g=0;double f[8]={0,0,0,0,0,0,0,0};};static Par PP; static V FW;
 // score weights: word j of the bitsets counts with factor FW[j]/16, so small numbers can count more
 // BXp: penalty on branching at large numbers; each thread can switch between tables
-static double ET[65536],BX[512]; static thread_local const double*BXp=BX; static void mkbx(double*t,double b){for(int i=0;i<512;i++)t[i]=exp(b*i/N);}
+static double ET[65536],BX[512]; static thread_local const double*BXp=BX;static thread_local int CAND=0; /* 0: use PP.cand */ static void mkbx(double*t,double b){for(int i=0;i<512;i++)t[i]=exp(b*i/N);}
 static void initPar(){mkbx(BX,PP.bx);for(int i=0;i<65536;i++)ET[i]=exp(-PP.a*.05*(i-8192));alignas(64) long long f[8];for(int j=0;j<8;j++)f[j]=PP.f[0]>0?lround(16*PP.f[j]):lround(16*(1+PP.g*max(0.,1-(j*64+32.)/N)));FW=_mm512_load_si512(f);}
 static inline int wsum(V d2,V d3,V d4){V t=_mm512_add_epi64(_mm512_add_epi64(_mm512_mullo_epi32(_mm512_popcnt_epi64(d2),_mm512_set1_epi64(PP.w2)),_mm512_mullo_epi32(_mm512_popcnt_epi64(d3),_mm512_set1_epi64(PP.w3))),_mm512_mullo_epi32(_mm512_popcnt_epi64(d4),_mm512_set1_epi64(PP.w4)));
  return (int)(_mm512_reduce_add_epi64(_mm512_mullo_epi32(t,FW))>>2);}
@@ -51,10 +51,10 @@ static inline int kids(const St&s,int x,int*k){int n=0;bool fr=false;for(int c=0
 struct It{u64 w[8];int j=0;int key,add,mul;void init(V v,int ad,int mu){_mm512_storeu_si512(w,v);add=ad;mul=mu;j=0;next();}
  int cur;void next(){while(j<8&&!w[j])j++;if(j==8){key=INT_MAX;return;}cur=j*64+__builtin_ctzll(w[j]);w[j]&=w[j]-1;key=add+mul*cur;}};
 // returns branching point, 0 if complete, -1 if refuted
-static int look(St&s){while(1){if(!nz(s.U))return 0;V d2,d3,d4;doms(s,d2,d3,d4);int w0=wsum(d2,d3,d4);
+static int look(St&s){const int cn=CAND?CAND:PP.cand;while(1){if(!nz(s.U))return 0;V d2,d3,d4;doms(s,d2,d3,d4);int w0=wsum(d2,d3,d4);
   It it[3];it[0].init(d2,2*PP.dm,PP.ix);it[1].init(d3,3*PP.dm,PP.ix);it[2].init(d4,4*PP.dm,PP.ix);bool ch=false;double best=1e300;int bi=0;
   It sf;if(PP.sm)sf.init(s.U,0,1);V seen=_mm512_setzero_si512();
-  for(int z=-PP.sm;z<PP.cand;z++){int x;if(z<0){if(sf.key==INT_MAX)continue;x=sf.cur;sf.next();}else{int g=it[0].key<=it[1].key?0:1;if(it[2].key<it[g].key)g=2;if(it[g].key==INT_MAX)break;x=it[g].cur;it[g].next();}
+  for(int z=-PP.sm;z<cn;z++){int x;if(z<0){if(sf.key==INT_MAX)continue;x=sf.cur;sf.next();}else{int g=it[0].key<=it[1].key?0:1;if(it[2].key<it[g].key)g=2;if(it[g].key==INT_MAX)break;x=it[g].cur;it[g].next();}
    if(!tst(s.U,x))continue;if(PP.sm){if(tst(seen,x))continue;seen=O(seen,bitv(x));}
    int k[4];int n=kids(s,x,k),ok=0;double sc=0;bool rem=false;V un[4];
    for(int y=0;y<n;y++){int c=k[y];St t=s;put(t,x,c);if(!prop(t)){V b=bitv(x);if(!(s.used>>c&1)){for(int q=0;q<4;q++)if(!(s.used>>q&1))s.A[q]=Nt(b,s.A[q]);}else s.A[c]=Nt(b,s.A[c]);rem=true;}

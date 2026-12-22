@@ -25,8 +25,10 @@ int main(int argc,char**argv){if(argc!=7)return 1;setN(atoi(argv[1]));NC=atoi(ar
  if(const char*e=getenv("TLIM")){istringstream is(e);TL.clear();double v;while(is>>v)TL.push_back(v);}
  initPar();if(const char*e=getenv("BXL")){BL.clear();CL.clear();istringstream is(e);double v;int k;while(is>>k>>v)CL.push_back(k),BL.push_back(v);if(BL.size()<3)return 1;}BT.resize(BL.size());for(size_t i=0;i<BL.size();i++)mkbx(BT[i].data(),BL[i]);
  deque<Path>Q;{unordered_set<string>open;vector<string>ord;ifstream in(lf);string l;bool any=false;map<string,vector<string>>ch;while(getline(in,l)){if(in.eof())break;istringstream is(l);string k,u,w;double t;size_t m;is>>k>>u>>t>>t>>t;auto&v=ch[u];if(k=="S"){is>>m;while(is>>w)v.push_back(w);}any=true;}
-  if(any){vector<string>st{"root"};while(st.size()){string u=st.back();st.pop_back();auto it=ch.find(u);if(it==ch.end()){Q.push_front(parse(u));continue;}for(auto&w:it->second)st.push_back(w);}}
+  if(const char*e=getenv("UNIT")){istringstream is(e);while(is>>l)Q.push_back(parse(l));} // only these units (for tests)
+  else if(any){vector<string>st{"root"};while(st.size()){string u=st.back();st.pop_back();auto it=ch.find(u);if(it==ch.end()){Q.push_front(parse(u));continue;}for(auto&w:it->second)st.push_back(w);}}
   else{HINT.clear();Run r;r.t0=now();r.topd=td;St s=rootN();r.dfs(s,0);send(Path());mt19937_64 g(7);for(size_t i=r.open.size();i>1;i--)swap(r.open[i-1],r.open[g()%i]);for(auto&p:r.open)Q.push_back(p);}}
+ if(const char*e=getenv("FIRST")){string f=e;stable_partition(Q.begin(),Q.end(),[&](const Path&p){return str(p).rfind(f,0)==0;});} // do these units first
  fprintf(stderr,"%zu open units\n",Q.size());int busy=0;double st=now();vector<thread>th;
  for(int w=0;w<T;w++)th.emplace_back([&]{unique_lock<mutex>l(mx);while(1){cv.wait(l,[&]{return stopf||!Q.empty()||!busy;});if(stopf||Q.empty())break;Path p=Q.front();Q.pop_front();busy++;l.unlock();
    Run r;St s;bool fin=false,known=false;string rg=region(p);HINT.clear();

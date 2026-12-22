@@ -6,13 +6,19 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 
 ## Status
 - **Proved: L >= 368**, so WS_3(4) >= 369. Four explicit colourings: `w_368_*.txt`. Check with `python3 check.py w_368_*.txt`.
-- **Computed: L <= 368**, so WS_3(4) = 369. The exhaustive search at N = 369 finished on 2026-12-22 at about 07:19 UTC: all 21,554
-  top-level pieces closed, 0 solutions, 7,939,492,085 nodes, 72,805 CPU-seconds. `python3 progress.py p369/log` prints PROVED.
-  sha256 of the uncompressed log: `e786d6cf81bf42f34680b67b3afeabf4399859da03601fbe53f1b34232121ee0`.
-- This is a computer proof that relies on the search program: that log records which pieces were closed, but cannot be checked without trusting
-  the engine. It was written by successive versions (run5, run5c, run5d).
-- **In progress:** a fresh N = 369 run (`c369/`) in which a separately written checker (`checker/checker.cpp`) re-derives every step.
-- Then: finish the run at N = 368 with other settings (`p368/`), which must find the known colourings; none may extend to 369.
+- **Verified by computer: L <= 368**, so **WS_3(4) = 369**. On 2026-12-22 (09:14 to 13:23 UTC) a fresh exhaustive search at N = 369 ran with
+  a separately written checker (`checker/checker.cpp`) re-deriving every step: 9,301,058,602 steps, 171,876 pieces, 1,331,295,230 nodes,
+  0 colourings, nothing rejected. `checker/checker final 369 4 c369/log` prints `VERIFIED: complete, no good colouring exists`.
+  sha256 of the uncompressed log: `7adadb1e91d77dab866cf8782c40fec0eb03d60afc2496e888fd8ced7b075615`.
+- An earlier search at N = 369 without the checker (`p369/`, finished 07:19 UTC the same day, other settings) also closed every piece with 0
+  colourings: 21,554 top-level pieces, 7,939,492,085 nodes. sha256 `e786d6cf81bf42f34680b67b3afeabf4399859da03601fbe53f1b34232121ee0`.
+
+### Limits
+- Search and checker share no code, but the same author (an AI model, working with the repository owner) wrote both. Nobody else has reviewed or rerun them.
+- The steps were checked as they were produced and not stored (about 19 GB). The log records the verified pieces; repeating the check means
+  rerunning `run_checked.sh`, about 4 hours on 4 cores. The search needs AVX-512, the checker does not.
+- `p368/` is an abandoned run at N = 368. It was meant to list every colouring of 1..368, which is impossible: `count368.py` shows there are
+  at least 2^67. It stopped at 58% with none found; it had not finished the piece that holds the four known ones. `checker/control.py` replaces it.
 
 ## Published bounds, as far as we know
 - Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 and Theorem 3.2.
@@ -31,6 +37,8 @@ Known smaller cases: WS_3(2) = 24, WS_3(3) = 94 (OEIS A365191; Ahmed, Boza, Revu
 - `checker/checker.cpp` independent checker: standard C++17, shares no code with the search, trusts none of its hints. The rules are explained at the top.
 - `checker/prove.cpp`, `checker/eng5h.h` the v5 search, sending each step (rule out a value, branch, leave open) to the checker.
 - `checker/fuzz.py` damages the hints in random ways and tests that the checker is never fooled. `run_checked.sh` runs search and checker together.
+- `checker/control.py` tests the checked 4-colour search against plain backtracking near the known colourings.
+- `count368.py`, `flex.py` how many colourings of 1..368 there are near a known one.
 - `trace.py`    follows known colourings through a log and shows whether their pieces have been searched.
 - `check.py`    brute-force checker of colourings that shares no code with the search.
 - `progress.py` checks that a log is a consistent tree and reports what is still open.
@@ -52,6 +60,8 @@ Search with every step verified (run again to resume):
 - The search only sends hints. The checker applies each step itself and stops with REJECTED if a claimed contradiction does not appear.
 - Its propagation agrees with the definition on 8.7 million values in 27,497 random states (`checker selftest 2 20000`).
 - With 3 colours it verifies 1,550 solutions at N = 92, 395 at N = 93 and 0 at N = 94, also with forced splitting and stop/resume.
+- With 4 colours at N = 368 (`checker/control.py`): a known colouring is fixed except for 5 to 20 numbers. In 375 tests the checked search and a
+  plain backtracking count found exactly the same 48,139 colourings, always including the known one.
 - 4,000 runs with damaged hints (3 colours, N = 93 and 94): always rejected, reported as unfinished, or still complete with all solutions found.
 
 ## Why trust the engine

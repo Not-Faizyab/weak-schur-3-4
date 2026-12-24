@@ -26,7 +26,8 @@ Claude (Anthropic) substantially helped with this work.
   at least 2^69. It stopped at 58% with none found; it had not finished the piece that holds the four known ones. `checker/control.py` replaces it.
 
 ## Published bounds, as far as we know
-- Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Lemma 3.1 with WS_3(3) = 94. Read in full.
+- Lower bound 304: Boza, Revuelta, Sanz, "A general lower bound on the weak Schur number" (2018), Section 3: their construction gives a colouring of 1..303.
+  Checked directly, as is its extension of our 368 colouring to 1..1128 with five colours, so WS_3(5) >= 1129.
 - Upper bound 4,116: Irving (1973), as quoted by Ahmed, Boza, Revuelta, Sanz (2023). The 1973 paper itself was not read.
 - No published value for 4 colours and 3 summands was found: not in the 2018 and 2023 papers, and OEIS has no sequence with 6, 24, 94, 369.
 - D'Orville, Sim, Wong, Ho, "Modular generalisations of weak Schur numbers" (2025), study the modular versions of these numbers.

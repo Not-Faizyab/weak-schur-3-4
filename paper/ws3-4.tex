@@ -59,11 +59,7 @@ source & trivial & \cite{BRS} & \cite{ABRS} & Theorem~\ref{thm:main}\\ \bottomru
 \end{tabular}
 \end{table}
 
-For comparison, the general lower bound of Boza, Revuelta and Sanz~\cite[Lemma 3.1]{BRS},
-\begin{equation}\label{eq:brs}
-\WS_k(n+1)\ \ge\ k\,\WS_k(n)+\tfrac12(k-1)(k^2+5k-2)\qquad(k,n\ge2),
-\end{equation}
-gives $\WS_3(4)\ge 3\cdot94+2\cdot11=304$, and Irving's general upper bound, as quoted in~\cite{ABRS}, gives $\WS_3(4)\le4116$.
+For comparison, a construction of Boza, Revuelta and Sanz~\cite[Section 3]{BRS} gives $\WS_3(4)\ge304$ (see Section~\ref{sec:lower}), and Irving's general upper bound, as quoted in~\cite{ABRS}, gives $\WS_3(4)\le4116$.
 
 The lower bound in Theorem~\ref{thm:main} is proved in Section~\ref{sec:lower} without a computer. The upper bound is proved with a computer. Section~\ref{sec:upper}
 states exactly what was computed and proves that it implies the theorem. Section~\ref{sec:comp} describes the programs, the runs and the tests.
@@ -141,8 +137,8 @@ Figure~\ref{fig:strips} shows the partition of Proposition~\ref{prop:classes} ne
 is the only good one of $[1,23]$ up to exchanging the colours, and for $n=3$ there are $395$ good
 colourings of $[1,93]$ up to permuting the colours; we found both counts by computer.
 
-The colouring shown for $n=3$ is the one constructed in \cite[Lemma 2.2]{BRS}. The proof of~\eqref{eq:brs} extends it to $[1,303]$ by giving the fourth colour to
-$[94,284]$ and using two of the three old colours to the right of this interval. The colouring for $n=4$ is similar, but it uses all three old colours to the
+The colouring shown for $n=3$ is the one constructed in \cite[Lemma 2.2]{BRS}. The construction in \cite[Section 3]{BRS} extends it to a good colouring of $[1,303]$ by giving the fourth colour to
+$[94,284]$, colour $A$ to $[285,287]\cup[301,303]$ and colour $B$ to $[288,300]$. It uses only two of the three old colours to the right of $[94,284]$. The colouring for $n=4$ is similar, but it uses all three old colours to the
 right of the interval $D$, and in this way reaches $368$.
 
 \begin{figure}[ht]
@@ -300,8 +296,9 @@ a solution of $a+b=c$.
 \section{Remarks}
 
 \begin{remark}
-With $\WS_3(4)=369$, the recursion~\eqref{eq:brs} gives $\WS_3(5)\ge3\cdot369+22=1129$, where the previous bound $304$ gives $934$.
-For four colours the recursion yields $304$, far below the true value $369$, so the bound for five colours can probably be improved a good deal by using more of the old colours, as in Figure~\ref{fig:strips}.
+The same construction extends the partition of Proposition~\ref{prop:classes} to a good colouring of $[1,1128]$ with five colours: give the fifth colour to $[369,1109]$, colour $A$ to
+$[1110,1112]\cup[1126,1128]$ and colour $B$ to $[1113,1125]$. We checked this colouring by computer, so $\WS_3(5)\ge1129$.
+For four colours the construction only reaches $303$ instead of $368$, so the bound for five colours can probably be improved a good deal by using more of the old colours, as in Figure~\ref{fig:strips}.
 \end{remark}
 
 \begin{remark}
